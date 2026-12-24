@@ -42,6 +42,7 @@
           <li class="nav-item has-menu">
             <button type="button" class="nav-link menu-toggle" aria-expanded="false">Aerodynamika</button>
             <div class="menu">
+              <a href="#proj-canard" data-target="proj-canard">Kaczka a sterolotki <span>model NASA</span></a>
               <a href="#proj-masterthesis" data-target="proj-masterthesis">Nagrzewanie osłony MSL <span>praca mgr</span></a>
               <a href="#proj-starship" data-target="proj-starship">Aerodynamika Starshipa przy powrocie</a>
               <a href="#exp-urans" data-target="exp-urans">NACA 2412: uRANS, DES, LES</a>
@@ -189,6 +190,14 @@
         <section class="block" aria-labelledby="h-work">
           <h2 class="block-title" id="h-work">Wybrane prace</h2>
           <div class="work-list">
+            <a class="work-item" href="#proj-canard" data-target="proj-canard">
+              <img src="./images/Full_Projects/05/cover_card.png" width="1200" height="800" loading="lazy" alt="">
+              <div>
+                <h3>Czy kaczka osłabia sterolotki przy prędkości naddźwiękowej?</h3>
+                <p>54 obliczenia CFD modelu badawczego NASA, sprawdzone z danymi z tunelu, z przedziałem niepewności 95&nbsp;% dla każdego stosunku.</p>
+                <p class="work-meta">Projekt własny · 2026 · OpenFOAM, CalculiX</p>
+              </div>
+            </a>
             <a class="work-item" href="#proj-masterthesis" data-target="proj-masterthesis">
               <img src="./images/Master_Thesis/msl_t5_model_photo.png" width="2000" height="1500" loading="lazy" alt="">
               <div>
@@ -316,6 +325,182 @@
 
         <nav class="pager" aria-label="Strony">
           <a href="#overview" data-target="overview"><span>Poprzednia</span>Przegląd</a>
+          <a href="#proj-canard" data-target="proj-canard" class="next"><span>Następna</span>Kaczka a sterolotki</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================== CANARD AND ELEVONS ============================== -->
+    <section id="proj-canard" class="page" aria-labelledby="h-canard">
+      <div class="wrap">
+        <a class="back" href="#overview" data-target="overview"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Przegląd</a>
+        <header class="page-head">
+          <h2 id="h-canard">Czy kaczka osłabia sterolotki przy prędkości naddźwiękowej?</h2>
+          <p class="standfirst">Obliczenia CFD modelu badawczego NASA programami otwartymi, sprawdzone z danymi z tunelu: ile momentu od sterolotek zostaje za przednią kaczką.</p>
+          <dl class="meta-grid">
+            <div><dt>Rodzaj</dt><dd>Projekt własny</dd></div>
+            <div><dt>Rok</dt><dd>2026</dd></div>
+            <div><dt>Model</dt><dd>Ogólny model badawczy NASA, skrzydło delta 60°</dd></div>
+            <div><dt>Oprogramowanie</dt><dd>OpenFOAM z HiSA (k-ω SST), CalculiX, Python</dd></div>
+          </dl>
+          <div class="downloads">
+            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Pełny raport (PDF)</a>
+            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Krotszy_Raport_PL.pdf" target="_blank" rel="noopener">Krótszy raport (PDF)</a>
+            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Slajdy_PL.pdf" target="_blank" rel="noopener">Slajdy (PDF)</a>
+            <a class="btn" href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">Źródło: NASA TP-2434</a>
+          </div>
+        </header>
+
+        <figure class="fig fig-lead zoomable" style="margin: 0 0 3rem">
+          <img src="./images/Full_Projects/05/cover.png" width="1800" height="900" alt="Model badawczy NASA z zieloną kaczką; pomarańczowe przekroje pokazują ślad kaczki biegnący nad skrzydłem">
+          <figcaption><span class="fig-no">Rys. 1.</span> Ślad kaczki, pokazany jako strata ciśnienia całkowitego (pomarańczowy), biegnie nad skrzydłem w stronę sterolotek (niebieskie).</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Po co ten projekt</h3>
+          <p>
+            Kaczka to mała powierzchnia nośna przed skrzydłem. Przy prędkości naddźwiękowej jej fala uderzeniowa, ślad i strugi odchylone w dół biegną nad skrzydłem do sterolotek, które sterują pochyleniem samolotu.
+            Konstruktor musi wiedzieć, ile momentu od sterolotek wtedy zostaje. NASA zmierzyła na tym modelu osobno sterolotki i osobno kaczkę (TP-2434, 1985), ale nie oba naraz.
+          </p>
+          <h3>Co zrobiono</h3>
+          <ul>
+            <li><strong>Dane i geometria.</strong> Tablice NASA przepisano ze skanu i sprawdzono, a model odtworzono z rysunków wymiarowych.</li>
+            <li><strong>Obliczenia przepływu.</strong> 54 obliczenia ustalone RANS przy M 1,6 i 2,0 oraz kątach natarcia 0, 4 i 8°, na siatkach połowy modelu od 0,3 do 1,1 mln komórek.</li>
+            <li><strong>Sprawdzenie.</strong> Układy zmierzone przez NASA posłużyły do oceny obliczeń, a układ łączny jest przewidywaniem.</li>
+            <li><strong>Niepewność.</strong> Trzy siatki, drugi model turbulencji i metoda Monte Carlo dają przedział 95&nbsp;% dla każdego stosunku.</li>
+            <li><strong>Wyjaśnienie.</strong> Rachunek ręczny z teorii przepływów naddźwiękowych oraz dwa dodatkowe układy: kaczka w płaszczyźnie skrzydła i szczelina przy kadłubie.</li>
+            <li><strong>Wytrzymałość.</strong> Obciążenie z CFD przeniesiono do CalculiX, żeby policzyć ugięcie i naprężenie sterolotki.</li>
+          </ul>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3 class="table-title">Tabela 1. Część momentu od sterolotek, która zostaje z kaczką</h3>
+            <table class="data data-num">
+              <thead>
+                <tr><th scope="col">Warunki</th><th scope="col">Kaczka 0°</th><th scope="col">Kaczka +10°</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">M 1,6, α = 0°</th><td>1,000 ± 0,011</td><td>1,003 ± 0,014</td></tr>
+                <tr><th scope="row">M 1,6, α = 4°</th><td>0,996 ± 0,010</td><td>1,003 ± 0,013</td></tr>
+                <tr><th scope="row">M 1,6, α = 8°</th><td>1,005 ± 0,011</td><td>0,993 ± 0,014</td></tr>
+                <tr><th scope="row">M 2,0, α = 4°</th><td>0,995 ± 0,011</td><td>1,014 ± 0,014</td></tr>
+                <tr><th scope="row">M 1,6, α = 4°, kaczka w płaszczyźnie skrzydła</th><td>–</td><td>0,989 ± 0,014</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">Sterolotki na −10°; 1 oznacza brak straty. Przedziały 95&nbsp;% obejmują siatkę, model turbulencji i zbieżność iteracji.</p>
+          </div>
+          <div>
+            <h3 class="table-title">Tabela 2. Zmiany momentu pochylającego: CFD względem NASA</h3>
+            <table class="data data-num">
+              <thead>
+                <tr><th scope="col">Zmiana</th><th scope="col">M 1,6</th><th scope="col">M 2,0</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Kaczka wychylona z 0° na +10°</th><td>0&nbsp;%</td><td>+1&nbsp;%</td></tr>
+                <tr><th scope="row">Dodanie kaczki na 0°</th><td>−2&nbsp;%</td><td>−10&nbsp;%</td></tr>
+                <tr><th scope="row">Sterolotki na −10°</th><td>+20&nbsp;%</td><td>+13&nbsp;%</td></tr>
+                <tr><th scope="row">Sterolotki na −5°</th><td>−9&nbsp;%</td><td>–</td></tr>
+                <tr><th scope="row">Sterolotki na +5°</th><td>+8&nbsp;%</td><td>–</td></tr>
+                <tr><th scope="row">Sterolotki na −12°, drugie skrzydło NASA</th><td>+6&nbsp;%</td><td>–</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">α = 4°. Różnica w procentach zmierzonej zmiany.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h3>Wyniki</h3>
+          <ul>
+            <li><strong>Kaczka prawie nie osłabia sterolotek.</strong> Przy M 1,6 wszystkie sześć przedziałów zawiera 1. Dla kaczki na wysokości badanej przez NASA można wykluczyć stratę większą niż 2,1&nbsp;% przy obu liczbach Macha.</li>
+            <li><strong>Są dwa powody.</strong> Rdzeń śladu przechodzi wyżej, niż sięga sterolotka, a klapa jest mało czuła na ślad: utrata 1&nbsp;% ciśnienia całkowitego zabiera około 0,2&nbsp;% jej siły.</li>
+            <li><strong>Wyjaśnienie przetrwało próbę.</strong> Gdy ślad trafia prosto w sterolotkę, zostaje 98,9 ± 1,4&nbsp;% momentu.</li>
+            <li><strong>Szczelina kosztuje więcej niż kaczka.</strong> Szczelina 0,05 cala (1,3&nbsp;mm) przy kadłubie zabiera 8&nbsp;% momentu.</li>
+            <li><strong>Dla konstruktora ważniejszy jest moment samej kaczki.</strong> Wychylenie jej na +10° przesuwa kąt równowagi sterolotek z około −5° do +9°, a moment zawiasowy przy −10° rośnie o 13&nbsp;% (M 1,6, α = 4°).</li>
+          </ul>
+          <p>
+            Potwierdzają to starsze badania na innych modelach. Z wykresów badania NACA z 1958 roku (skrzydło delta 60°, M 2,01) odczytano stosunki 0,993 ± 0,019 dla kaczki na 0° i 1,001 ± 0,023 dla +10°.
+            Dwa badania modeli myśliwców opisane przez NASA w 1980 roku też pokazują mały lub pomijalny wpływ kaczki na klapy przy prędkości naddźwiękowej.
+          </p>
+          <h3>Co się nie zgadza i czego praca nie obejmuje</h3>
+          <ul>
+            <li>Obliczony moment od sterolotek przy −10° jest o 20&nbsp;% większy niż w tunelu. Średnio dla wszystkich ustawień różnica to +8&nbsp;% ± 9&nbsp;%, a jej przyczyny nie udało się ustalić. Dlatego wynikiem jest stosunek dwóch układów, w którym wspólny błąd w dużej części się skraca.</li>
+            <li>Z 11 granic jakości ustalonych przed obliczeniami 4 spełniono, 3 częściowo, a 4 nie. Z 16 przewidywań zapisanych z góry sprawdziło się 9.</li>
+            <li>Z kaczką policzono tylko jedno wychylenie sterolotek, −10°, a kąty 0 i 8° oraz M 2,0 tylko na siatce rzadkiej.</li>
+            <li>Wynik dotyczy prędkości naddźwiękowych. Te same badania z 1980 roku pokazują, że przy M 0,2 kaczka osłabia klapy.</li>
+          </ul>
+          <h3>Raporty</h3>
+          <ul>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Pełny raport</a> (72 strony): teoria, założenia, obliczenia, wyniki, sprawdzenia i lista wszystkich 54 obliczeń. Jest też <a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">wersja angielska</a> (71 stron).</li>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Krotszy_Raport_PL.pdf" target="_blank" rel="noopener">Krótszy raport</a> (28 stron) i <a href="./projects/Canard_Elevon/Canard_Elevon_Slajdy_PL.pdf" target="_blank" rel="noopener">sześć slajdów</a>.</li>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Summary_EN.pdf" target="_blank" rel="noopener">Jednostronicowe streszczenie po angielsku</a>.</li>
+          </ul>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/geometry.png" width="1517" height="1123" loading="lazy" alt="Widok z góry i z boku badanego modelu z wymiarami">
+            <figcaption><span class="fig-no">Rys. 2.</span> Badany model: skrzydło delta 60°, kaczka (zielona) i sterolotki (niebieskie). Wymiary w calach, jak w raporcie NASA.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/mesh.png" width="1561" height="1192" loading="lazy" alt="Siatka powierzchniowa i przekrój przez sterolotkę">
+            <figcaption><span class="fig-no">Rys. 3.</span> Siatka gęsta ze sterolotką na −10°: powierzchnia (u góry) i przekrój przez sterolotkę (u dołu).</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/flow_side.png" width="1516" height="990" loading="lazy" alt="Liczba Macha i zmiana kierunku przepływu nad skrzydłem">
+            <figcaption><span class="fig-no">Rys. 4.</span> Przepływ 3,5 cala od osi modelu, kaczka na +10°, M 1,6, α = 4°. U góry liczba Macha, u dołu zmiana kierunku przepływu wywołana przez kaczkę.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/flow_cross.png" width="1560" height="511" loading="lazy" alt="Strata ciśnienia całkowitego przed sterolotkami w trzech układach">
+            <figcaption><span class="fig-no">Rys. 5.</span> Strata ciśnienia całkowitego tuż przed sterolotkami. Rdzeń śladu kaczki przechodzi nad linią przerywaną, czyli wysokością, do której sterolotka czuje przepływ.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/cp_maps.png" width="1561" height="996" loading="lazy" alt="Współczynnik ciśnienia po obu stronach modelu">
+            <figcaption><span class="fig-no">Rys. 6.</span> Ciśnienie na górnej i dolnej stronie przy sterolotkach na −10°, bez kaczki oraz z kaczką na 0° i +10°.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/load_map.png" width="1561" height="641" loading="lazy" alt="Mapy obciążenia z kaczką i bez niej">
+            <figcaption><span class="fig-no">Rys. 7.</span> Kaczka wyraźnie zmienia obciążenie skrzydła (u góry), ale przyrost od sterolotki wygląda prawie tak samo (u dołu).</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/effectiveness.png" width="1539" height="681" loading="lazy" alt="Moment od sterolotek i jego stosunek do układu bez kaczki">
+            <figcaption><span class="fig-no">Rys. 8.</span> Moment od sterolotek (po lewej) i jego stosunek do układu bez kaczki z przedziałami 95&nbsp;% (po prawej), M 1,6.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/independent.png" width="1582" height="659" loading="lazy" alt="Stosunki z badania NACA z 1958 roku obok wyników tej pracy">
+            <figcaption><span class="fig-no">Rys. 9.</span> Badanie tunelowe NACA z 1958 roku na innym modelu ze skrzydłem delta, odczytane z wykresów, obok wyników tej pracy.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/check.png" width="1539" height="593" loading="lazy" alt="Obliczone zmiany momentu w procentach wartości NASA">
+            <figcaption><span class="fig-no">Rys. 10.</span> Wszystkie zmierzone zmiany momentu pochylającego, które policzono. Szare pasy: przedział 95&nbsp;% pomiaru.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/low_canard.png" width="1560" height="1080" loading="lazy" alt="Ślad i siła na sterolotce dla dwóch wysokości kaczki">
+            <figcaption><span class="fig-no">Rys. 11.</span> Sprawdzenie wyjaśnienia: ta sama kaczka opuszczona do płaszczyzny skrzydła, tak aby jej ślad trafił w sterolotkę.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/gap.png" width="1550" height="660" loading="lazy" alt="Przepływ przez szczelinę przy kadłubie i jej wpływ">
+            <figcaption><span class="fig-no">Rys. 12.</span> Szczelina 0,05 cala przy kadłubie zabiera znacznie więcej momentu niż kaczka w dowolnym położeniu.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/fem.png" width="1539" height="769" loading="lazy" alt="Ugięcie i naprężenie sterolotki z programu CalculiX">
+            <figcaption><span class="fig-no">Rys. 13.</span> Ugięcie i naprężenie sterolotki pod obciążeniem z CFD przy ciśnieniu z tunelu (CalculiX), dla dwóch sposobów zamocowania na osi.</figcaption>
+          </figure>
+        </div>
+
+        <details class="eqs">
+          <summary>Wzory</summary>
+          <div class="eqs-body">
+            <p>Wynikiem jest stosunek zmiany momentu od wychylenia sterolotek z kaczką i bez niej:</p>
+            $$R = \frac{\Delta C_{m,\,\text{z kaczką}}}{\Delta C_{m,\,\text{bez kaczki}}}$$
+            <p>Czułość siły na klapie na stratę ciśnienia całkowitego w śladzie, przy tym samym ciśnieniu statycznym (teoria liniowa):</p>
+            $$\frac{d\ln \Delta p}{d\ln p_0} = \frac{(M^2-2)(1+0{,}2M^2)}{1{,}4\,M^2(M^2-1)}$$
+            <p>Dla \(M = 1{,}6\) daje to 0,15, a największa wartość przy prędkości naddźwiękowej to 0,22.</p>
+          </div>
+        </details>
+
+        <nav class="pager" aria-label="Strony">
+          <a href="#exp-aeromech" data-target="exp-aeromech"><span>Poprzednia</span>Aeromechanika w EDC</a>
           <a href="#proj-masterthesis" data-target="proj-masterthesis" class="next"><span>Następna</span>Nagrzewanie osłony MSL (praca mgr)</a>
         </nav>
       </div>
@@ -475,7 +660,7 @@
         </details>
 
         <nav class="pager" aria-label="Strony">
-          <a href="#exp-aeromech" data-target="exp-aeromech"><span>Poprzednia</span>Aeromechanika w EDC</a>
+          <a href="#proj-canard" data-target="proj-canard"><span>Poprzednia</span>Kaczka a sterolotki</a>
           <a href="#proj-starship" data-target="proj-starship" class="next"><span>Następna</span>Aerodynamika Starshipa przy powrocie</a>
         </nav>
       </div>

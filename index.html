@@ -43,6 +43,7 @@
           <li class="nav-item has-menu">
             <button type="button" class="nav-link menu-toggle" aria-expanded="false">Aerodynamics</button>
             <div class="menu">
+              <a href="#proj-canard" data-target="proj-canard">Canard and elevons <span>NASA model</span></a>
               <a href="#proj-masterthesis" data-target="proj-masterthesis">MSL aeroheating <span>M.Sc. thesis</span></a>
               <a href="#proj-starship" data-target="proj-starship">Starship re-entry aerodynamics</a>
               <a href="#exp-urans" data-target="exp-urans">NACA 2412: uRANS, DES, LES</a>
@@ -190,6 +191,14 @@
         <section class="block" aria-labelledby="h-work">
           <h2 class="block-title" id="h-work">Selected work</h2>
           <div class="work-list">
+            <a class="work-item" href="#proj-canard" data-target="proj-canard">
+              <img src="./images/Full_Projects/05/cover_card.png" width="1200" height="800" loading="lazy" alt="">
+              <div>
+                <h3>Does a canard weaken the elevons at supersonic speed?</h3>
+                <p>54 CFD runs on a NASA research model, checked against wind-tunnel data, with a 95&nbsp;% uncertainty range on every ratio.</p>
+                <p class="work-meta">Independent project · 2026 · OpenFOAM, CalculiX</p>
+              </div>
+            </a>
             <a class="work-item" href="#proj-masterthesis" data-target="proj-masterthesis">
               <img src="./images/Master_Thesis/msl_t5_model_photo.png" width="2000" height="1500" loading="lazy" alt="">
               <div>
@@ -317,6 +326,181 @@
 
         <nav class="pager" aria-label="Pages">
           <a href="#overview" data-target="overview"><span>Previous</span>Overview</a>
+          <a href="#proj-canard" data-target="proj-canard" class="next"><span>Next</span>Canard and elevons</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============================== CANARD AND ELEVONS ============================== -->
+    <section id="proj-canard" class="page" aria-labelledby="h-canard">
+      <div class="wrap">
+        <a class="back" href="#overview" data-target="overview"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Overview</a>
+        <header class="page-head">
+          <h2 id="h-canard">Does a canard weaken the elevons at supersonic speed?</h2>
+          <p class="standfirst">Open-source CFD of a NASA research model, checked against wind-tunnel data: how much of the elevons' pitching moment is left behind a front canard.</p>
+          <dl class="meta-grid">
+            <div><dt>Type</dt><dd>Independent project</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+            <div><dt>Model</dt><dd>Generic NASA research model, 60° delta wing</dd></div>
+            <div><dt>Software</dt><dd>OpenFOAM with HiSA (k-ω SST), CalculiX, Python</dd></div>
+          </dl>
+          <div class="downloads">
+            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
+            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Summary_EN.pdf" target="_blank" rel="noopener">One-page summary (PDF)</a>
+            <a class="btn" href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">Reference: NASA TP-2434</a>
+          </div>
+        </header>
+
+        <figure class="fig fig-lead zoomable" style="margin: 0 0 3rem">
+          <img src="./images/Full_Projects/05/cover.png" width="1800" height="900" alt="NASA research model with a green canard; orange slices show the wake of the canard passing over the wing">
+          <figcaption><span class="fig-no">Figure 1.</span> The wake of the canard, shown as total pressure lost (orange), passes over the wing towards the elevons (blue).</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>Why this project</h3>
+          <p>
+            A canard is a small lifting surface ahead of the wing. At supersonic speed its shock, wake and downwash pass over the wing and reach the elevons, which control the aircraft in pitch.
+            A designer needs to know how much of the elevons' moment is left. On this model NASA measured the elevons and the canard separately (TP-2434, 1985), but not both together.
+          </p>
+          <h3>What was done</h3>
+          <ul>
+            <li><strong>Data and geometry.</strong> The NASA tables were typed from the scan and checked, and the model was rebuilt from the dimensioned drawings.</li>
+            <li><strong>Flow computations.</strong> 54 steady RANS runs at M 1.6 and 2.0 and angles of attack of 0, 4 and 8°, on half-model meshes of 0.3 to 1.1 million cells.</li>
+            <li><strong>Validation.</strong> The layouts that NASA measured were used to judge the CFD. The combined layout is a prediction.</li>
+            <li><strong>Uncertainty.</strong> Three meshes, a second turbulence model and a Monte Carlo combination give a 95&nbsp;% range for every ratio.</li>
+            <li><strong>Explanation.</strong> A hand calculation from supersonic theory, plus two extra layouts: the canard in the wing plane and a gap beside the fuselage.</li>
+            <li><strong>Structure.</strong> The CFD load was passed to CalculiX to find the deflection and stress of the elevon.</li>
+          </ul>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3 class="table-title">Table 1. Share of the elevon moment left with the canard</h3>
+            <table class="data data-num">
+              <thead>
+                <tr><th scope="col">Condition</th><th scope="col">Canard 0°</th><th scope="col">Canard +10°</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">M 1.6, α = 0°</th><td>1.000 ± 0.011</td><td>1.003 ± 0.014</td></tr>
+                <tr><th scope="row">M 1.6, α = 4°</th><td>0.996 ± 0.010</td><td>1.003 ± 0.013</td></tr>
+                <tr><th scope="row">M 1.6, α = 8°</th><td>1.005 ± 0.011</td><td>0.993 ± 0.014</td></tr>
+                <tr><th scope="row">M 2.0, α = 4°</th><td>0.995 ± 0.011</td><td>1.014 ± 0.014</td></tr>
+                <tr><th scope="row">M 1.6, α = 4°, canard in the wing plane</th><td>–</td><td>0.989 ± 0.014</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">Elevons at −10°; 1 means no loss. The 95&nbsp;% ranges cover mesh, turbulence model and iteration error.</p>
+          </div>
+          <div>
+            <h3 class="table-title">Table 2. Pitching-moment changes: CFD against NASA</h3>
+            <table class="data data-num">
+              <thead>
+                <tr><th scope="col">Change</th><th scope="col">M 1.6</th><th scope="col">M 2.0</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Canard turned from 0° to +10°</th><td>0&nbsp;%</td><td>+1&nbsp;%</td></tr>
+                <tr><th scope="row">Canard added at 0°</th><td>−2&nbsp;%</td><td>−10&nbsp;%</td></tr>
+                <tr><th scope="row">Elevons at −10°</th><td>+20&nbsp;%</td><td>+13&nbsp;%</td></tr>
+                <tr><th scope="row">Elevons at −5°</th><td>−9&nbsp;%</td><td>–</td></tr>
+                <tr><th scope="row">Elevons at +5°</th><td>+8&nbsp;%</td><td>–</td></tr>
+                <tr><th scope="row">Elevons at −12°, second NASA wing</th><td>+6&nbsp;%</td><td>–</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">α = 4°. Difference as a percentage of the measured change.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <h3>Results</h3>
+          <ul>
+            <li><strong>The canard barely weakens the elevons.</strong> At M 1.6 all six ranges include 1. With the canard at the height NASA tested, a loss above 2.1&nbsp;% can be ruled out at both Mach numbers.</li>
+            <li><strong>There are two reasons.</strong> The core of the wake passes above the layer the elevon can feel, and a flap reacts only weakly to a wake: losing 1&nbsp;% of total pressure costs about 0.2&nbsp;% of its load.</li>
+            <li><strong>The explanation survived a test.</strong> With the wake aimed straight at the elevon, 98.9 ± 1.4&nbsp;% of the moment remains.</li>
+            <li><strong>A gap costs more than the canard.</strong> A 0.05 in (1.3&nbsp;mm) gap beside the fuselage takes 8&nbsp;% of the moment.</li>
+            <li><strong>For a designer, the canard's own moment matters more.</strong> Turning it to +10° moves the elevon angle for balance from about −5° to +9° and raises the hinge moment at −10° by 13&nbsp;% (M 1.6, α = 4°).</li>
+          </ul>
+          <p>
+            Older tests on other models agree. The plots of a 1958 NACA test (60° delta wing, M 2.01) give ratios of 0.993 ± 0.019 with the canard at 0° and 1.001 ± 0.023 at +10°.
+            Two tests of fighter models reported by NASA in 1980 also show little or negligible influence of the canard on the flaps at supersonic speed.
+          </p>
+          <h3>What did not match, and what is not covered</h3>
+          <ul>
+            <li>The computed elevon moment at −10° is 20&nbsp;% above the wind tunnel. Averaged over all settings the difference is +8&nbsp;% ± 9&nbsp;%, and its cause was not established. The result is therefore a ratio of two layouts, in which much of the shared error cancels.</li>
+            <li>Of 11 quality limits set before the runs, 4 were met, 3 partly and 4 not. Of 16 predictions written down in advance, 9 held.</li>
+            <li>With the canard, −10° was the only elevon deflection computed. The 0° and 8° angles of attack and M 2.0 used the coarse mesh only.</li>
+            <li>The result holds for supersonic flight. The same 1980 tests show that at M 0.2 the canard does weaken the flaps.</li>
+          </ul>
+          <h3>Reports</h3>
+          <ul>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report</a> (71 pages): theory, assumptions, calculations, results, checks and a list of all 54 runs. There is also a <a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a> (72 pages).</li>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Summary_EN.pdf" target="_blank" rel="noopener">One-page summary</a>.</li>
+            <li>In Polish only: a <a href="./projects/Canard_Elevon/Canard_Elevon_Krotszy_Raport_PL.pdf" target="_blank" rel="noopener">shorter report</a> (28 pages) and <a href="./projects/Canard_Elevon/Canard_Elevon_Slajdy_PL.pdf" target="_blank" rel="noopener">six slides</a>.</li>
+          </ul>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/geometry.png" width="1517" height="1123" loading="lazy" alt="Dimensioned top and side view of the research model">
+            <figcaption><span class="fig-no">Figure 2.</span> The model: 60° delta wing, canard (green) and elevons (blue). Dimensions in inches, as in the NASA report.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/mesh.png" width="1561" height="1192" loading="lazy" alt="Surface mesh and a section through the elevon">
+            <figcaption><span class="fig-no">Figure 3.</span> Fine mesh with the elevon at −10°: surface (top) and a section through the elevon (bottom).</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/flow_side.png" width="1516" height="990" loading="lazy" alt="Mach number and flow-direction change over the wing">
+            <figcaption><span class="fig-no">Figure 4.</span> Flow 3.5 in from the centreline, canard at +10°, M 1.6, α = 4°. Top: Mach number. Bottom: how much the canard turns the flow.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/flow_cross.png" width="1560" height="511" loading="lazy" alt="Total pressure lost ahead of the elevons for three layouts">
+            <figcaption><span class="fig-no">Figure 5.</span> Total pressure lost just ahead of the elevons. The core of the canard wake passes above the dashed line, the height up to which the elevon feels the flow.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/cp_maps.png" width="1561" height="996" loading="lazy" alt="Pressure coefficient on both sides of the model">
+            <figcaption><span class="fig-no">Figure 6.</span> Pressure on the upper and lower side with the elevons at −10°, without a canard and with it at 0° and +10°.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/load_map.png" width="1561" height="641" loading="lazy" alt="Load maps with and without the canard">
+            <figcaption><span class="fig-no">Figure 7.</span> The canard clearly changes the load on the wing (top), but the load added by the elevon looks almost the same (bottom).</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/effectiveness.png" width="1539" height="681" loading="lazy" alt="Elevon moment and its ratio to the case without a canard">
+            <figcaption><span class="fig-no">Figure 8.</span> Elevon moment (left) and its ratio to the layout without a canard, with 95&nbsp;% ranges (right), M 1.6.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/independent.png" width="1582" height="659" loading="lazy" alt="Ratios from a 1958 NACA test next to this study">
+            <figcaption><span class="fig-no">Figure 9.</span> A 1958 NACA wind-tunnel test of another delta-wing model, read from its plots, next to the results of this study.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/check.png" width="1539" height="593" loading="lazy" alt="Computed moment changes as a percentage of the NASA values">
+            <figcaption><span class="fig-no">Figure 10.</span> Every measured change of pitching moment that was computed. Grey: 95&nbsp;% range of the measurement.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/low_canard.png" width="1560" height="1080" loading="lazy" alt="Wake and elevon load for two canard heights">
+            <figcaption><span class="fig-no">Figure 11.</span> A test of the explanation: the same canard lowered into the wing plane, so that its wake meets the elevon.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/gap.png" width="1550" height="660" loading="lazy" alt="Flow through a gap beside the fuselage and its effect">
+            <figcaption><span class="fig-no">Figure 12.</span> A 0.05 in gap beside the fuselage costs much more elevon moment than any canard setting.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/fem.png" width="1539" height="769" loading="lazy" alt="Elevon deflection and stress from CalculiX">
+            <figcaption><span class="fig-no">Figure 13.</span> Elevon deflection and stress under the CFD load at tunnel pressure (CalculiX), for two ways of holding the hinge line.</figcaption>
+          </figure>
+        </div>
+
+        <details class="eqs">
+          <summary>Equations</summary>
+          <div class="eqs-body">
+            <p>The result is the moment change from turning the elevons with the canard, divided by the change without it:</p>
+            $$R = \frac{\Delta C_{m,\,\text{with canard}}}{\Delta C_{m,\,\text{without canard}}}$$
+            <p>Sensitivity of the flap load to total pressure lost in a wake, at the same static pressure (linear theory):</p>
+            $$\frac{d\ln \Delta p}{d\ln p_0} = \frac{(M^2-2)(1+0.2M^2)}{1.4\,M^2(M^2-1)}$$
+            <p>At \(M = 1.6\) this gives 0.15. The largest value at any supersonic Mach number is 0.22.</p>
+          </div>
+        </details>
+
+        <nav class="pager" aria-label="Pages">
+          <a href="#exp-aeromech" data-target="exp-aeromech"><span>Previous</span>Aeromechanics at EDC</a>
           <a href="#proj-masterthesis" data-target="proj-masterthesis" class="next"><span>Next</span>MSL aeroheating (M.Sc. thesis)</a>
         </nav>
       </div>
@@ -476,7 +660,7 @@
         </details>
 
         <nav class="pager" aria-label="Pages">
-          <a href="#exp-aeromech" data-target="exp-aeromech"><span>Previous</span>Aeromechanics at EDC</a>
+          <a href="#proj-canard" data-target="proj-canard"><span>Previous</span>Canard and elevons</a>
           <a href="#proj-starship" data-target="proj-starship" class="next"><span>Next</span>Starship re-entry aerodynamics</a>
         </nav>
       </div>
