@@ -329,6 +329,22 @@ figcaption {
 
 .downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 
+/* one report leads: large button, everything else as small links */
+.report-cta { margin-top: 1.75rem; }
+.report-hook { font-size: 1.15rem; line-height: 1.5; max-width: 52ch; margin: 0 0 1rem; color: var(--ink); }
+.btn-lead { font-size: 1.1rem; padding: 1.05rem 1.6rem; }
+.links-minor { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.9rem 0 0; font: 400 0.85rem/1.5 var(--sans); }
+.links-minor a, .report-note a { color: var(--ink-2); }
+.links-minor a:hover, .report-note a:hover { color: var(--accent); }
+.report-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1.75rem; align-items: center; margin: 1.25rem 0 0; }
+.report-cover img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--white); transition: border-color 0.2s; }
+.report-cover:hover img { border-color: var(--rule-strong); }
+.report-note { font: 400 0.85rem/1.5 var(--sans); color: var(--ink-2); margin: 0.6rem 0 0; }
+@media (max-width: 560px) {
+  .report-card { grid-template-columns: minmax(0, 1fr); }
+  .report-cover { max-width: 11rem; }
+}
+
 .prose { max-width: 68ch; }
 .prose h3 { font-size: 1.3rem; margin: 2.5rem 0 0.8rem; }
 .prose > h3:first-child { margin-top: 0; }

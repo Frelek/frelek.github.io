@@ -16,7 +16,7 @@
   </script>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.4">
+  <link rel="stylesheet" href="styles.css?v=3.5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -344,10 +344,10 @@
             <div><dt>Model</dt><dd>Generic NASA research model, 60° delta wing</dd></div>
             <div><dt>Software</dt><dd>OpenFOAM with HiSA (k-ω SST), CalculiX, Python</dd></div>
           </dl>
-          <div class="downloads">
-            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Short report (PDF)</a>
-            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
-            <a class="btn" href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">Reference: NASA TP-2434</a>
+          <div class="report-cta">
+            <p class="report-hook">The whole project in 9 pages: the question, the assumptions, the checks against NASA and the answer.</p>
+            <a class="btn btn-primary btn-lead" href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Read the short report</a>
+            <p class="links-minor"><a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report (74 pages)</a><a href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">NASA TP-2434</a></p>
           </div>
         </header>
 
@@ -430,11 +430,16 @@
             <li>With the canard, −10° was the only elevon deflection computed. The fine mesh was used only at 4° and M 1.6. M 2.0, the lowered canard and the gap were computed only on the first meshes.</li>
             <li>The result holds for supersonic flight. The same 1980 tests show that at M 0.2 the canard does weaken the flaps.</li>
           </ul>
-          <h3>Reports</h3>
-          <ul>
-            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Short report</a> (9 pages): assumptions, work done, checks and results. There is also a <a href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a>.</li>
-            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report</a> (74 pages, SI units): theory, assumptions, calculations, results, checks and a list of all 82 runs. There is also a <a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a> (75 pages).</li>
-          </ul>
+          <h3>The short report</h3>
+          <div class="report-card">
+            <a class="report-cover" href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/Full_Projects/05/short_report_en.png" width="640" height="906" alt="" loading="lazy"></a>
+            <div>
+              <p class="report-hook">Nine pages with the main figures. They show what was assumed, how the CFD compares with NASA's measurements, where it does not match, and why the canard costs so little elevon moment.</p>
+              <a class="btn btn-primary btn-lead" href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Read the short report</a>
+              <p class="links-minor"><a href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a></p>
+              <p class="report-note">Every derivation and the list of all 82 runs are in the <a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">full report</a> (74 pages, also <a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">in Polish</a>).</p>
+            </div>
+          </div>
         </div>
 
         <h3 class="fig-head">Model and meshes</h3>

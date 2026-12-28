@@ -16,7 +16,7 @@
   </script>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.4">
+  <link rel="stylesheet" href="styles.css?v=3.5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -343,10 +343,10 @@
             <div><dt>Model</dt><dd>Ogólny model badawczy NASA, skrzydło delta 60°</dd></div>
             <div><dt>Oprogramowanie</dt><dd>OpenFOAM z HiSA (k-ω SST), CalculiX, Python</dd></div>
           </dl>
-          <div class="downloads">
-            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Krótki raport (PDF)</a>
-            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Pełny raport (PDF)</a>
-            <a class="btn" href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">Źródło: NASA TP-2434</a>
+          <div class="report-cta">
+            <p class="report-hook">Cały projekt na 9 stronach: pytanie, założenia, porównanie z pomiarami NASA i odpowiedź.</p>
+            <a class="btn btn-primary btn-lead" href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Przeczytaj krótki raport</a>
+            <p class="links-minor"><a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Pełny raport (75 stron)</a><a href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">NASA TP-2434</a></p>
           </div>
         </header>
 
@@ -429,11 +429,16 @@
             <li>Z kanardem policzono tylko jedno wychylenie sterolotek, −10°. Siatki gęstej użyto tylko dla 4° i M 1,6. M 2,0, opuszczony kanard i szczelinę policzono tylko na pierwszych siatkach.</li>
             <li>Wynik dotyczy prędkości naddźwiękowych. Te same badania z 1980 roku pokazują, że przy M 0,2 kanard osłabia klapy.</li>
           </ul>
-          <h3>Raporty</h3>
-          <ul>
-            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Krótki raport</a> (9 stron): założenia, wykonana praca, sprawdzenia i wyniki. Jest też <a href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">wersja angielska</a>.</li>
-            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Pełny raport</a> (75 stron, jednostki SI): teoria, założenia, obliczenia, wyniki, sprawdzenia i lista wszystkich 82 obliczeń. Jest też <a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">wersja angielska</a> (74 strony).</li>
-          </ul>
+          <h3>Krótki raport</h3>
+          <div class="report-card">
+            <a class="report-cover" href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="./images/Full_Projects/05/short_report_pl.png" width="640" height="906" alt="" loading="lazy"></a>
+            <div>
+              <p class="report-hook">Dziewięć stron z najważniejszymi rysunkami. Pokazują, co założono, jak obliczenia wypadają na tle pomiarów NASA, gdzie się z nimi nie zgadzają i dlaczego kanard zabiera tak mało momentu od sterolotek.</p>
+              <a class="btn btn-primary btn-lead" href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Przeczytaj krótki raport</a>
+              <p class="links-minor"><a href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Wersja angielska</a></p>
+              <p class="report-note">Wszystkie wyprowadzenia i listę 82 obliczeń zawiera <a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">pełny raport</a> (75 stron, także <a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">po angielsku</a>).</p>
+            </div>
+          </div>
         </div>
 
         <h3 class="fig-head">Model i siatki</h3>
