@@ -16,7 +16,7 @@
   </script>
   <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.3">
+  <link rel="stylesheet" href="styles.css?v=3.4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -345,8 +345,8 @@
             <div><dt>Software</dt><dd>OpenFOAM with HiSA (k-ω SST), CalculiX, Python</dd></div>
           </dl>
           <div class="downloads">
-            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
-            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Report in Polish (PDF)</a>
+            <a class="btn btn-primary" href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Short report (PDF)</a>
+            <a class="btn" href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
             <a class="btn" href="https://ntrs.nasa.gov/citations/19850019510" target="_blank" rel="noopener">Reference: NASA TP-2434</a>
           </div>
         </header>
@@ -430,12 +430,14 @@
             <li>With the canard, −10° was the only elevon deflection computed. The fine mesh was used only at 4° and M 1.6. M 2.0, the lowered canard and the gap were computed only on the first meshes.</li>
             <li>The result holds for supersonic flight. The same 1980 tests show that at M 0.2 the canard does weaken the flaps.</li>
           </ul>
-          <h3>Report</h3>
+          <h3>Reports</h3>
           <ul>
+            <li><a href="./projects/Canard_Elevon/Canard_Elevon_Short_Report_EN.pdf" target="_blank" rel="noopener">Short report</a> (9 pages): assumptions, work done, checks and results. There is also a <a href="./projects/Canard_Elevon/Canard_Elevon_Krotki_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a>.</li>
             <li><a href="./projects/Canard_Elevon/Canard_Elevon_Full_Report_EN.pdf" target="_blank" rel="noopener">Full report</a> (75 pages, SI units): theory, assumptions, calculations, results, checks and a list of all 82 runs. There is also a <a href="./projects/Canard_Elevon/Canard_Elevon_Pelny_Raport_PL.pdf" target="_blank" rel="noopener">Polish version</a> (76 pages).</li>
           </ul>
         </div>
 
+        <h3 class="fig-head">Model and meshes</h3>
         <div class="fig-grid">
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/geometry.png" width="1517" height="1125" loading="lazy" alt="Dimensioned top and side view of the research model">
@@ -449,53 +451,95 @@
             <img src="./images/Full_Projects/05/mesh_levels.png" width="1032" height="1341" loading="lazy" alt="The same section through the elevon on three meshes">
             <figcaption><span class="fig-no">Figure 4.</span> The three new meshes in a section through the elevon at −10°: 1.6, 3.5 and 8.2 million cells. Thin layers follow the wall.</figcaption>
           </figure>
+        </div>
+        <h3 class="fig-head">Flow contours</h3>
+        <div class="fig-grid fig-grid-wide">
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_surface.png" width="1181" height="1319" loading="lazy" alt="Pressure on the upper and lower side of the model in colour">
+            <figcaption><span class="fig-no">Figure 5.</span> Pressure on the model from above and below, canard at +10°, elevons at −10°, M 1.6, α = 4°, fine mesh.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_mach.png" width="1517" height="1396" loading="lazy" alt="Mach number contours for three layouts">
+            <figcaption><span class="fig-no">Figure 6.</span> Mach number 89&nbsp;mm from the centreline with the elevon at −10°: no canard, canard at 0° and at +10°. M 1.6, α = 4°, fine mesh.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_shocks.png" width="1517" height="1397" loading="lazy" alt="Density gradient for three layouts, shock waves shown dark">
+            <figcaption><span class="fig-no">Figure 7.</span> Shock waves in the same section, shown by the density gradient. The canard adds its own shocks and wake, but the shock at the elevon looks alike in all three layouts.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_pressure.png" width="1518" height="946" loading="lazy" alt="Pressure coefficient contours without and with the canard">
+            <figcaption><span class="fig-no">Figure 8.</span> Pressure in the same section, without a canard and with it at +10°.</figcaption>
+          </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/flow_side.png" width="1516" height="987" loading="lazy" alt="Mach number and flow-direction change over the wing">
-            <figcaption><span class="fig-no">Figure 5.</span> Flow 89&nbsp;mm from the centreline, canard at +10°, M 1.6, α = 4°. Top: Mach number. Bottom: how much the canard turns the flow.</figcaption>
+            <figcaption><span class="fig-no">Figure 9.</span> Flow 89&nbsp;mm from the centreline, canard at +10°, M 1.6, α = 4°. Top: Mach number. Bottom: how much the canard turns the flow.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_stations.png" width="1561" height="942" loading="lazy" alt="Total pressure lost in six cross-sections behind the canard">
+            <figcaption><span class="fig-no">Figure 10.</span> The wake of the canard (+10°) on its way to the elevons, as total pressure lost. The station is the distance from the nose; the elevon hinge is at 795&nbsp;mm.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/flow_cross.png" width="1560" height="511" loading="lazy" alt="Total pressure lost ahead of the elevons for three layouts">
-            <figcaption><span class="fig-no">Figure 6.</span> Total pressure lost just ahead of the elevons. The core of the canard wake passes above the dashed line, the height up to which the elevon feels the flow.</figcaption>
+            <figcaption><span class="fig-no">Figure 11.</span> Total pressure lost just ahead of the elevons. The core of the canard wake passes above the dashed line, the height up to which the elevon feels the flow.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_vortex.png" width="1561" height="501" loading="lazy" alt="Streamwise vorticity and cross-flow arrows for three layouts">
+            <figcaption><span class="fig-no">Figure 12.</span> Rotation of the flow just ahead of the elevons, seen from behind. The vortex from the canard tip turns the air down on its inner side and up on its outer side.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_alpha.png" width="1561" height="505" loading="lazy" alt="Total pressure lost ahead of the elevons at three angles of attack">
+            <figcaption><span class="fig-no">Figure 13.</span> Total pressure lost just ahead of the elevons at three angles of attack, canard at +10°. The wake lies lowest at α = 0°. Medium mesh at 0° and 8°, fine mesh at 4°.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/cp_maps.png" width="1561" height="994" loading="lazy" alt="Pressure coefficient on both sides of the model">
-            <figcaption><span class="fig-no">Figure 7.</span> Pressure on the upper and lower side with the elevons at −10°, without a canard and with it at 0° and +10°.</figcaption>
+            <figcaption><span class="fig-no">Figure 14.</span> Pressure on the upper and lower side with the elevons at −10°, without a canard and with it at 0° and +10°.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/load_map.png" width="1561" height="640" loading="lazy" alt="Load maps with and without the canard">
-            <figcaption><span class="fig-no">Figure 8.</span> The canard clearly changes the load on the wing (top), but the load added by the elevon looks almost the same (bottom).</figcaption>
+            <figcaption><span class="fig-no">Figure 15.</span> The canard clearly changes the load on the wing (top), but the load added by the elevon looks almost the same (bottom).</figcaption>
           </figure>
           <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_elevon.png" width="1561" height="547" loading="lazy" alt="Close view of the Mach number around the elevon">
+            <figcaption><span class="fig-no">Figure 16.</span> Close view of the elevon at −10°, 108&nbsp;mm from the centreline: Mach number without a canard and with it at +10°.</figcaption>
+          </figure>
+          <figure class="fig zoomable">
+            <img src="./images/Full_Projects/05/c_mach2.png" width="1518" height="946" loading="lazy" alt="Pressure coefficient contours at Mach 1.6 and 2.0">
+            <figcaption><span class="fig-no">Figure 17.</span> Pressure at M 1.6 and 2.0 with the canard at +10° and the elevons at −10°. At M 2.0 the waves lean further back. First, coarser mesh.</figcaption>
+          </figure>
+        </div>
+        <h3 class="fig-head">Results and checks</h3>
+        <div class="fig-grid">
+          <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/effectiveness.png" width="1539" height="681" loading="lazy" alt="Elevon moment and its ratio to the case without a canard">
-            <figcaption><span class="fig-no">Figure 9.</span> Elevon moment (left) and its ratio to the layout without a canard, with 95&nbsp;% ranges (right), M 1.6.</figcaption>
+            <figcaption><span class="fig-no">Figure 18.</span> Elevon moment (left) and its ratio to the layout without a canard, with 95&nbsp;% ranges (right), M 1.6.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/mesh_study.png" width="1563" height="571" loading="lazy" alt="Elevon moment and ratios on three meshes">
-            <figcaption><span class="fig-no">Figure 10.</span> Mesh study at M 1.6, α = 4°: elevon moment and both ratios on the three new meshes. The bar at the finest mesh is its 95&nbsp;% uncertainty. The vertical axes show a small part of the full range.</figcaption>
+            <figcaption><span class="fig-no">Figure 19.</span> Mesh study at M 1.6, α = 4°: elevon moment and both ratios on the three new meshes. The bar at the finest mesh is its 95&nbsp;% uncertainty. The vertical axes show a small part of the full range.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/uncertainty.png" width="1539" height="571" loading="lazy" alt="Ratios with 95 % ranges and the share of each error source">
-            <figcaption><span class="fig-no">Figure 11.</span> 95&nbsp;% range of every ratio at M 1.6 (left) and where it comes from at α = 4° (right). Hollow marks: first mesh.</figcaption>
+            <figcaption><span class="fig-no">Figure 20.</span> 95&nbsp;% range of every ratio at M 1.6 (left) and where it comes from at α = 4° (right). Hollow marks: first mesh.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/independent.png" width="1582" height="659" loading="lazy" alt="Ratios from a 1958 NACA test next to this study">
-            <figcaption><span class="fig-no">Figure 12.</span> A 1958 NACA wind-tunnel test of another delta-wing model, read from its plots, next to the results of this study.</figcaption>
+            <figcaption><span class="fig-no">Figure 21.</span> A 1958 NACA wind-tunnel test of another delta-wing model, read from its plots, next to the results of this study.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/check.png" width="1539" height="593" loading="lazy" alt="Computed moment changes as a percentage of the NASA values">
-            <figcaption><span class="fig-no">Figure 13.</span> Every measured change of pitching moment that was computed. Grey: 95&nbsp;% range of the measurement.</figcaption>
+            <figcaption><span class="fig-no">Figure 22.</span> Every measured change of pitching moment that was computed. Grey: 95&nbsp;% range of the measurement.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/low_canard.png" width="1560" height="1080" loading="lazy" alt="Wake and elevon load for two canard heights">
-            <figcaption><span class="fig-no">Figure 14.</span> A test of the explanation: the same canard lowered into the wing plane, so that its wake meets the elevon.</figcaption>
+            <figcaption><span class="fig-no">Figure 23.</span> A test of the explanation: the same canard lowered into the wing plane, so that its wake meets the elevon.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/gap.png" width="1551" height="661" loading="lazy" alt="Flow through a gap beside the fuselage and its effect">
-            <figcaption><span class="fig-no">Figure 15.</span> A 1.27&nbsp;mm gap beside the fuselage costs much more elevon moment than any canard setting.</figcaption>
+            <figcaption><span class="fig-no">Figure 24.</span> A 1.27&nbsp;mm gap beside the fuselage costs much more elevon moment than any canard setting.</figcaption>
           </figure>
           <figure class="fig zoomable">
             <img src="./images/Full_Projects/05/fem.png" width="1539" height="769" loading="lazy" alt="Elevon deflection and stress from CalculiX">
-            <figcaption><span class="fig-no">Figure 16.</span> Elevon deflection and stress under the CFD load at tunnel pressure (CalculiX), for two ways of holding the hinge line.</figcaption>
+            <figcaption><span class="fig-no">Figure 25.</span> Elevon deflection and stress under the CFD load at tunnel pressure (CalculiX), for two ways of holding the hinge line.</figcaption>
           </figure>
         </div>
 

@@ -30,7 +30,7 @@ Professional CV tone, plain first-person English, no hype. User chose a light, c
 
 ## Evidence on Hand
 - CV: `projects/Kacper_Frelek_CV_19_02.pdf`. Master's thesis: `projects/Kacper_Frelek_Master_Thesis.pdf`.
-- Project reports: `images/Experience/Project_01/uRANS_vs_LES_vs_DES_NACA.pdf`, `images/Experience/project_02/Frelek_Impinging_Jet.pdf`, `images/Full_Projects/02/Przejsciowka_Master_Frelek.pdf`, `images/Full_Projects/04/15.06.2023 - Kacper Frelek Intermidiate Project.pdf`, `projects/Canard_Elevon/*.pdf` (canard and elevon study; the report, in English and Polish, holds every number on that page).
+- Project reports: `images/Experience/Project_01/uRANS_vs_LES_vs_DES_NACA.pdf`, `images/Experience/project_02/Frelek_Impinging_Jet.pdf`, `images/Full_Projects/02/Przejsciowka_Master_Frelek.pdf`, `images/Full_Projects/04/15.06.2023 - Kacper Frelek Intermidiate Project.pdf`, `projects/Canard_Elevon/*.pdf` (canard and elevon study; the full report, in English and Polish, holds every number on that page; the short report is a summary of it).
 - No report exists for RFA or the B.Sc. thesis; the CV is the only source for those. `projects/CFD/JSR_2011_Paper_published_1.48331_plus.pdf` is a third-party paper (CIRA, IXV), not his.
 
 ## Product Principles
